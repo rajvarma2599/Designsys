@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design System & Component Library Demo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --neutral: #6c757d;
+            --dark: #1a1a1a;
+            --light: #ffffff;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-600: #6c757d;
+            --gray-800: #343a40;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --shadow-hover: 0 20px 40px rgba(0,0,0,0.15);
+            --border-radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #ffffff;
+        }
+
+        body.dark-mode .color-card,
+        body.dark-mode .type-sample,
+        body.dark-mode .component-card {
+            background: #2d2d2d;
+            color: #ffffff;
+        }
+
+        body.dark-mode .color-info .color-hex,
+        body.dark-mode .type-meta,
+        body.dark-mode .section p {
+            color: #cccccc;
+        }
+
+        body.dark-mode .card-demo {
+            background: #3d3d3d;
+            border-color: #555555;
+            color: #ffffff;
+        }
+
+        body.dark-mode .color-card .color-swatch[style*="ffffff"] {
+            border: 2px solid #555555;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--gray-800);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            background: var(--primary);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            margin: 80px 0;
+            padding: 60px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            background: var(--accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section p {
+            font-size: 1.1rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .color-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .color-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .color-swatch {
+            height: 120px;
+            position: relative;
+        }
+
+        .color-info {
+            padding: 20px;
+        }
+
+        .color-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .color-hex {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        .typography-showcase {
+            display: grid;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .type-sample {
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .type-sample:hover {
+            transform: translateX(10px);
+        }
+
+        .type-display {
+            margin-bottom: 15px;
+        }
+
+        .type-meta {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        .component-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .component-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .component-card:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .component-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--gray-800);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .input-demo {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--gray-200);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .input-demo:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .card-demo {
+            border: 1px solid var(--gray-200);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            background: var(--gray-100);
+        }
+
+        .card-demo h4 {
+            margin-top: 0;
+            color: var(--gray-800);
+        }
+
+        .toggle-mode {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        .toggle-mode:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .section {
+                margin: 40px 0;
+                padding: 40px 0;
+            }
+
+            .color-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .component-showcase {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <button class="toggle-mode" onclick="toggleMode()" title="Toggle Dark Mode">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Design System & Component Library</h1>
+            <p>Explore our comprehensive design system with systematic color palettes, typography scales, and reusable components for consistent, scalable web interfaces.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="section fade-in-up" id="colors">
+            <div class="section-header">
+                <h2>Color System</h2>
+                <p>Systematic color palette with semantic naming, accessibility-compliant contrast ratios, and automated tint/shade generation.</p>
+            </div>
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                    <div class="color-info">
+                        <div class="color-name">Primary</div>
+                        <div class="color-hex">#667eea to #764ba2</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                    <div class="color-info">
+                        <div class="color-name">Secondary</div>
+                        <div class="color-hex">#f093fb to #f5576c</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                    <div class="color-info">
+                        <div class="color-name">Accent</div>
+                        <div class="color-hex">#4facfe to #00f2fe</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #6c757d;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Neutral</div>
+                        <div class="color-hex">#6c757d</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #1a1a1a;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Dark</div>
+                        <div class="color-hex">#1a1a1a</div>
+                    </div>
+                </div>
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #ffffff; border: 1px solid #e9ecef;"></div>
+                    <div class="color-info">
+                        <div class="color-name">Light</div>
+                        <div class="color-hex">#ffffff</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section fade-in-up" id="typography">
+            <div class="section-header">
+                <h2>Typography Scale</h2>
+                <p>Hierarchical type scale with consistent line heights, letter spacing, and font weights supporting multiple languages and responsive scaling.</p>
+            </div>
+            <div class="typography-showcase">
+                <div class="type-sample">
+                    <div class="type-display" style="font-size: 3rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em;">Display Heading</div>
+                    <div class="type-meta">Font Size: 3rem | Weight: 700 | Line Height: 1.1 | Letter Spacing: -0.02em</div>
+                </div>
+                <div class="type-sample">
+                    <div class="type-display" style="font-size: 2.25rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em;">H1 Heading</div>
+                    <div class="type-meta">Font Size: 2.25rem | Weight: 600 | Line Height: 1.2 | Letter Spacing: -0.01em</div>
+                </div>
+                <div class="type-sample">
+                    <div class="type-display" style="font-size: 1.875rem; font-weight: 600; line-height: 1.3;">H2 Heading</div>
+                    <div class="type-meta">Font Size: 1.875rem | Weight: 600 | Line Height: 1.3</div>
+                </div>
+                <div class="type-sample">
+                    <div class="type-display" style="font-size: 1.5rem; font-weight: 500; line-height: 1.4;">H3 Heading</div>
+                    <div class="type-meta">Font Size: 1.5rem | Weight: 500 | Line Height: 1.4</div>
+                </div>
+                <div class="type-sample">
+                    <div class="type-display" style="font-size: 1.25rem; font-weight: 500; line-height: 1.4;">H4 Heading</div>
+                    <div class="type-meta">Font Size: 1.25rem | Weight: 500 | Line Height: 1.4</div>
+                </div>
+                <div class="type-sample">
+                    <div class="type-display" style="font-size: 1rem; font-weight: 400; line-height: 1.6;">Body Text</div>
+                    <div class="type-meta">Font Size: 1rem | Weight: 400 | Line Height: 1.6</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section fade-in-up" id="components">
+            <div class="section-header">
+                <h2>Component Library</h2>
+                <p>50+ reusable components including navigation, forms, feedback, data display, layout, and interactive elements following atomic design principles.</p>
+            </div>
+            <div class="component-showcase">
+                <div class="component-card">
+                    <div class="component-title">Button Components</div>
+                    <button class="btn btn-primary">Primary Button</button>
+                    <button class="btn btn-secondary">Secondary Button</button>
+                    <button class="btn" style="background: #6c757d; color: white;">Neutral Button</button>
+                </div>
+                <div class="component-card">
+                    <div class="component-title">Input Components</div>
+                    <input type="text" class="input-demo" placeholder="Text Input">
+                    <input type="email" class="input-demo" placeholder="Email Input" style="margin-top: 10px;">
+                    <input type="password" class="input-demo" placeholder="Password Input" style="margin-top: 10px;">
+                </div>
+                <div class="component-card">
+                    <div class="component-title">Card Components</div>
+                    <div class="card-demo">
+                        <h4>Sample Card Title</h4>
+                        <p>This is a sample card component with some content. Cards are versatile for displaying information in a structured way.</p>
+                        <button class="btn btn-primary" style="margin-top: 15px;">Action Button</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function toggleMode() {
+            document.body.classList.toggle('dark-mode');
+            const button = document.querySelector('.toggle-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                document.body.style.background = 'linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%)';
+                document.body.style.color = '#ffffff';
+                button.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+            } else {
+                document.body.style.background = 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)';
+                document.body.style.color = '#343a40';
+                button.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+            }
+        }
+
+        // Add fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Interactive button effects
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+
+        // Color card click effect
+        document.querySelectorAll('.color-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const swatch = this.querySelector('.color-swatch');
+                const originalBg = swatch.style.background;
+                swatch.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    swatch.style.transform = '';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
